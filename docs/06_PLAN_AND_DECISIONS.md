@@ -1,0 +1,63 @@
+# WageProof: 10-Week Plan, Decisions and Status
+
+## Suggested split (swap halfway so both understand everything)
+- **A: Data and integrity:** events, hash chain, claim status, rule resolver, sync, Firestore rules, tests.
+- **B: UI and people:** screens, localisation, PDF, mediator UI, pilot recruiting and usability tests.
+Both review each other's pull requests.
+
+## Weekly plan
+| Week | Deliverable | Done when |
+|---|---|---|
+| 1 | Repo, Flutter project, Firebase project, requirements frozen, l10n scaffold, UI theme, pilot outreach started | App runs on a device in 3 languages with a placeholder home |
+| 2 | SQLite schema, models, engagement create/list, attendance logging (offline) | Create engagement, mark attendance, restart app, data persists |
+| 3 | Event model, hash chain, claim status function, payment claims (single device, both roles simulated) | Unit tests pass; match and mismatch visible |
+| 4 | Wage rules: CSV seed (TN + 2 states, 3 categories), resolver, compliance screen | Rule tests pass; result shows source and date |
+| 5 | Firebase Auth (OTP), roles per engagement, QR/code join, sync, Firestore rules, checkpoints | Two real phones share an engagement; rules block cross-writes |
+| 6 | Dispute flow, case notes, mediator invitation and read-only view | Mediator cannot edit payments (rules tested) |
+| 7 | PDF statement with hashes, verify screen, tamper test, reminders, Tamil and Hindi complete | Edit an event in the DB, verify screen reports the broken seq |
+| 8 | Testing pass, low-literacy usability tests (5 users), fixes, performance check | No crash on a full demo script; usability issues logged and fixed |
+| 9 | Pilot with 10-20 users, collect metrics, bug fixes | Data collected for match rate, dispute rate, resolution time |
+| 10 | Report, paper draft, demo video, final submission | All deliverables submitted |
+
+Start pilot recruiting in week 1-2 (NGO, contractor, domestic workers' group). It is the slowest thing to arrange.
+
+## Definition of done (for any task)
+Code compiles, tests pass, runs on a real device, strings localised, pull request reviewed by the other person, status note added.
+
+## Risks
+| Risk | Mitigation |
+|---|---|
+| Wage data collection takes longer than expected | Start in week 1; verify only 3 categories; drop any category without a notification |
+| Pilot recruits don't materialise | Outreach in week 1-2; fallback: role-play sessions with volunteers plus a few real users |
+| Phone OTP cost/limits | Use Firebase test numbers in development; check quota before pilot |
+| Employers won't use the app | Worker-only mode (L0), optional link-only confirmation page |
+| Scope creep | MUST items first; mediator UI and link page are the first to cut |
+| Hindi/Tamil translation quality | Native review before pilot |
+
+## Decisions log (do not reopen without asking)
+| # | Decision |
+|---|---|
+| D1 | Hash-chained records, not a blockchain (faculty feedback) |
+| D2 | Roles belong to the engagement, not the account |
+| D3 | Each payment has two independent claims, compared automatically |
+| D4 | Events are append-only; corrections are new events |
+| D5 | Claim status is derived on read (no Cloud Functions) |
+| D6 | One chain per author per engagement; server checkpoints on sync |
+| D7 | Local-first SQLite with Firestore sync |
+| D8 | Phone OTP login |
+| D9 | Wage rules are versioned by effective date and never guessed; CANNOT_CHECK when unsure |
+| D10 | MVP languages: English, Tamil, Hindi |
+| D11 | Android only |
+| D12 | Mediator is read-only on payments |
+| D13 | The hash printed in the PDF covers the statement data, not the PDF bytes |
+| D14 | Amounts stored as integer paise; no floats in hashed data |
+
+## STATUS.md template (update weekly, re-upload)
+```
+Week: 
+Done this week:
+In progress:
+Blocked / need decision:
+Next week:
+Changes to decisions or scope:
+```
