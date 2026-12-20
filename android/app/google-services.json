@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465641782581",
+    "project_id": "wageproof-5700d",
+    "storage_bucket": "wageproof-5700d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465641782581:android:9bd09d5602ed68c343e07c",
+        "android_client_info": {
+          "package_name": "com.wageproof.wageproof"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhQPLBSFhqyqCUqYGm21yiC5axl0prxyA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
