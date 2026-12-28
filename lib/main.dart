@@ -1,6 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding/language_screen.dart';
@@ -9,6 +11,8 @@ import 'theme.dart';
 Future<void> main() async {
   // Needed before using a plugin ahead of runApp.
   WidgetsFlutterBinding.ensureInitialized();
+  // Only reads the local config, no network call, so offline launch still works.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final prefs = await SharedPreferences.getInstance();
   runApp(WageProofApp(prefs: prefs));
 }

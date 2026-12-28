@@ -34,7 +34,7 @@ Input: state, employment, skill, zone, wage_period, date.
 - `AGREED_BELOW_MINIMUM`: agreed wage (same wage_period) < total_paise
 - `AGREED_OK`
 - `CANNOT_CHECK`: no rule found, or the agreed wage period differs from the rule's period (do not convert unless a notified divisor exists)
-Shortfall (promised vs paid) is computed separately: expected = agreed wage x units worked; shortfall = expected - total paid, floored at 0. Also compute shortfall at the minimum rate: expected_min = minimum x units worked.
+Shortfall (promised vs paid) is computed separately: expected = agreed wage x units worked; shortfall = expected - total paid, floored at 0. Also compute shortfall at the minimum rate: expected_min = minimum x units worked. Units: for wage_period day or hour, the days or hours logged; for month, whole months elapsed since start_date (up to end_date if set), with no daily pro-rating and no divisor unless one is notified (D18). TODO: pin the exact month-counting rule in the Week 4 tests.
 Always show: rule source, notification ref, effective date.
 
 ## Floor wage (future-proofing)
