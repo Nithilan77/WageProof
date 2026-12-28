@@ -1,0 +1,9 @@
+{
+  "@@locale": "hi",
+  "appTitle": "WageProof",
+  "chooseLanguage": "भाषा चुनें",
+  "changeLanguage": "भाषा बदलें",
+  "noWorkYet": "अभी तक कोई काम नहीं जोड़ा गया",
+  "addWork": "काम जोड़ें",
+  "comingSoon": "जल्द आ रहा है"
+}
