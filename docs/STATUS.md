@@ -1,13 +1,6 @@
-Week: 1 (planning, no code yet)
-Done this week: read all 6 docs, listed contradictions (items 1-12), drafted Week 1 plan
-In progress: nothing started
-Blocked / need decision: answers to items 1-5, confirm Week 1 plan
-Next week: tasks 1-10 above, then Week 2 (SQLite, engagement, attendance)
-Changes to decisions or scope: proposed only, not applied: hash authorRole + id, drop Firestore wageRules and Storage, L1 post-MVP
-
 Week: 1
-Done this week: Person B code (l10n en/ta/hi, fonts, theme, BigButton, language screen, home placeholder, tests); analyze, test and phone run pass
-In progress: native review of Tamil/Hindi, pilot outreach
-Blocked / need decision: oauth_client empty in google-services.json (Nithilan)
-Next week: PR review, then Week 2 screens
-Changes to decisions or scope: none
+Done this week: scaffold, Firebase project + firebase_options generated, l10n en/ta/hi (drafts), fonts, theme, BigButton, language screen, home placeholder, 6 widget tests; requirements freeze D15-D19 written into docs 01-04 and 06
+In progress: Firebase fix (both SHA-1/SHA-256 in console, re-download google-services.json, initializeApp in main); cross-review of Week 1 PRs; TA/HI native review; pilot outreach + consent draft; wage-rule scouting grid
+Blocked / need decision: Muskan to confirm D15-D19; same-amount/dates >1 day and "not received" payload shape (decide by Week 3); parked items (wageRules vs CSV, Storage, L1, employer_phone, mediator read scope, 3-tap entry point); native reviewer for TA/HI
+Next week: Week 2 (SQLite schema, models, engagement create/list, attendance offline)
+Changes to decisions or scope: D15-D19 added; shared_preferences added to the stack

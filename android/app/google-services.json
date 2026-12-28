@@ -12,7 +12,28 @@
           "package_name": "com.wageproof.wageproof"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "465641782581-1ikldip5dt6deof2tdu3u0oqar6i7agd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wageproof.wageproof",
+            "certificate_hash": "acd76f2c136f27b8bfcb7d4343904272c7abf86c"
+          }
+        },
+        {
+          "client_id": "465641782581-k08931h8la6rkq2ni8j5o7gql8r6q3ic.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wageproof.wageproof",
+            "certificate_hash": "350410516b3e88ba3680cd9d28c041690c5f5305"
+          }
+        },
+        {
+          "client_id": "465641782581-odvj4cvrecr8kfl76jto7asurnlakcs7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDhQPLBSFhqyqCUqYGm21yiC5axl0prxyA"
@@ -20,7 +41,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "465641782581-odvj4cvrecr8kfl76jto7asurnlakcs7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

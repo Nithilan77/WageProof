@@ -2,9 +2,10 @@
 
 ## Stack
 - Flutter (Dart), Android only
+- UI imports: this repo takes Material widgets from `package:material_ui/material_ui.dart`, not `package:flutter/material.dart` (see `pubspec.yaml`)
 - Local: SQLite (`sqflite`)
 - Cloud: Firebase Auth (phone OTP), Cloud Firestore, Firebase Storage (optional photos), Firebase Hosting (optional employer link page)
-- Packages: `crypto` (SHA-256), `intl` + `flutter_localizations`, `pdf` + `printing`, `qr_flutter` + `mobile_scanner` (QR join), `flutter_local_notifications`, `uuid`, `share_plus`
+- Packages: `crypto` (SHA-256), `intl` + `flutter_localizations`, `pdf` + `printing`, `qr_flutter` + `mobile_scanner` (QR join), `flutter_local_notifications`, `uuid`, `share_plus`, `shared_preferences` (language choice)
 - State management: keep it simple: `setState` + small service classes; move to Provider only if needed.
 
 ## Folder layout
@@ -37,7 +38,7 @@ Everything the user records is an immutable event. Current state is computed fro
 | payload | JSON (see rules below) |
 | clientTs | ISO-8601 UTC string from the device |
 | prevHash | hash of previous event by the same author (genesis = 64 zeros) |
-| hash | SHA-256 of the canonical body |
+| hash | SHA-256 of the canonical body: `id`, `engagementId`, `author`, `authorRole`, `seq`, `type`, `payload`, `clientTs`, `prevHash` (D16) |
 
 **One chain per author per engagement**, not one shared chain. Two people writing offline at the same time would fork a shared chain. Payment claims from both sides are compared by `paymentId` in the payload.
 
@@ -46,6 +47,7 @@ Everything the user records is an immutable event. Current state is computed fro
 ### Payment claims
 - The first party to record a payment creates a `paymentId` (UUID). The other party sees it in a "pending" list and responds with their own claim carrying the same `paymentId`.
 - Corrections are `payment_amend` events that point at an earlier event. The old one remains visible.
+- A claim's current values are those of its latest `payment_amend`, or of the original claim if it was never amended (D17).
 
 ### Claim status (derived on read, no Cloud Functions needed)
 | Employer claim | Worker claim | Status |
@@ -58,6 +60,11 @@ Everything the user records is an immutable event. Current state is computed fro
 | none | Y, under 48 h | awaiting_employer |
 | none | Y, over 48 h | worker_only |
 Verification level: txnId present = L3; matched = L2; one-sided with a third-party attestation = L1; otherwise L0.
+
+Notes:
+- There is no separate "employer-only" status: `awaiting_worker` (under 48 h) and `unacknowledged` (over 48 h) are the employer-only states.
+- The match window is 1 day (D17). The optional pairing helper (FR-13) is a different feature and keeps its own 2-day window.
+- Open until the Week 3 test table: same amount with dates more than 1 day apart, and how "not received" is stored in the payload.
 
 ## Hash function (canonical JSON, sorted keys)
 ```dart
@@ -75,8 +82,10 @@ String canonical(Object? v) {
 
 String eventHash(Map<String, dynamic> e) {
   final body = {
+    'id': e['id'],
     'engagementId': e['engagementId'],
     'author': e['author'],
+    'authorRole': e['authorRole'],
     'seq': e['seq'],
     'type': e['type'],
     'payload': e['payload'],
@@ -96,6 +105,8 @@ The statement shows both parties' claims side by side, verification levels, the 
 
 ## SQLite schema
 ```sql
+-- Cache, rebuilt from engagement_terms / terms_confirm events (D15).
+-- Never edited directly: a terms change is a new event, then this row is rebuilt.
 CREATE TABLE engagement (
   id TEXT PRIMARY KEY,
   my_role TEXT NOT NULL,                 -- worker | employer | mediator
@@ -129,13 +140,14 @@ users/{uid}
 engagements/{eid}                  members: { uid: role }, mediators: [uid]
 engagements/{eid}/events/{id}      create-only
 engagements/{eid}/checkpoints/{id} create-only
-engagements/{eid}/cases/{caseId}
+engagements/{eid}/cases/{caseId}   caseId = paymentId (D19)
 wageRules/{ruleId}                 read: any signed-in user, write: admin only
 ```
 - A member can read their engagement. A mediator can read only after the worker adds them.
 - An event can be created only if `author == request.auth.uid`, `authorRole == members[uid]`, and the role is allowed for that event type. A mediator may only create `case_note` and `case_status`.
 - No updates or deletes on events or checkpoints.
 - Phone numbers are not stored in readable form in shared documents beyond what the engagement needs.
+- A case doc is created if absent by whichever client first sees a mismatch (D19). It holds only the mediator invite and metadata; case status is derived from `case_status` events.
 
 ## Sync
 Push unsynced events in seq order per author; pull other authors' events; the push is idempotent (event id as the document id). Never rewrite an event after it has synced.

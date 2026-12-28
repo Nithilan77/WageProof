@@ -15,7 +15,7 @@ Priority: M = must (MVP), S = should, C = could.
 | FR-08 | Back-dated attendance allowed with a "late entry" flag | S |
 | FR-09 | Either party creates a payment claim (amount, date, mode, optional txn ID, note) | M |
 | FR-10 | The other party responds to that payment with their own amount/date | M |
-| FR-11 | Status derived on read: matched, disputed, awaiting, unacknowledged, worker-only, employer-only | M |
+| FR-11 | Status derived on read: matched, disputed, awaiting, unacknowledged (employer-only past 48 h), worker-only | M |
 | FR-12 | Verification level L0-L3 shown on every payment | M |
 | FR-13 | Optional pairing helper if both created claims separately (same engagement, date within 2 days) | C |
 | FR-14 | Wage rules by state, job category, skill, zone, wage period, effective date | M |

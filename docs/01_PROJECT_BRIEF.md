@@ -29,7 +29,7 @@ We do not claim to prove cash changed hands. We create two-sided, timestamped, t
 - L2 matched (both parties recorded the same payment)
 - L1 witnessed (one-sided but attested by a third party)
 - L0 self-reported (one-sided)
-Statuses: matched, disputed, awaiting, unacknowledged, worker-only, employer-only. A match is not a legal finding and does not mean the wage was lawful: the minimum-wage check is reported separately.
+Statuses: matched, disputed, awaiting, unacknowledged (employer recorded, worker silent past 48 h), worker-only. A match is not a legal finding and does not mean the wage was lawful: the minimum-wage check is reported separately.
 
 ## Novelty
 1. Two-sided cash confirmation (two independent claims compared automatically).
