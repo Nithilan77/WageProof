@@ -55,11 +55,11 @@ Code compiles, tests pass, runs on a real device, strings localised, pull reques
 ### Decisions from D15 (full format, see 00_HOW_WE_WORK.md section 6)
 | # | Date | Decision | Reason | Agreed |
 |---|---|---|---|---|
-| D15 | 2026-12-19 | The SQLite `engagement` row is a cache rebuilt from `engagement_terms` / `terms_confirm` events; a terms change is a new event | Keeps D4 true: no mutable source of truth | Nithilan; Muskan to confirm |
-| D16 | 2026-12-19 | The event hash body includes `id` and `authorRole` | The role is what Firestore rules authorise on, so it must be tamper-evident | Nithilan; Muskan to confirm |
-| D17 | 2026-12-19 | The latest `payment_amend` decides a claim's current values; matched means same amount and dates within 1 day | Removes ambiguity in the claim-status table | Nithilan; Muskan to confirm |
-| D18 | 2026-12-19 | Monthly wages: expected = agreed wage x whole months elapsed; no daily pro-rating and no divisor unless one is notified | Keeps domestic work (mostly monthly) in scope; consistent with "never guess" (D9) | Nithilan; Muskan to confirm |
-| D19 | 2026-12-19 | `caseId = paymentId`, created if absent; the case doc holds only invite/metadata and case status derives from `case_status` events | Prevents duplicate cases from two phones without Cloud Functions (D5) | Nithilan; Muskan to confirm |
+| D15 | 2026-12-19 | The SQLite `engagement` row is a cache rebuilt from `engagement_terms` / `terms_confirm` events; a terms change is a new event | Keeps D4 true: no mutable source of truth | Both |
+| D16 | 2026-12-19 | The event hash body includes `id` and `authorRole` | The role is what Firestore rules authorise on, so it must be tamper-evident | Both |
+| D17 | 2026-12-19 | The latest `payment_amend` decides a claim's current values; matched means same amount and dates within 1 day | Removes ambiguity in the claim-status table | Both |
+| D18 | 2026-12-19 | Monthly wages: expected = agreed wage x whole months elapsed; no daily pro-rating and no divisor unless one is notified | Keeps domestic work (mostly monthly) in scope; consistent with "never guess" (D9) | Both |
+| D19 | 2026-12-19 | `caseId = paymentId`, created if absent; the case doc holds only invite/metadata and case status derives from `case_status` events | Prevents duplicate cases from two phones without Cloud Functions (D5) | Both |
 
 Stack addition (not a decision row): `shared_preferences` for the language choice.
 
