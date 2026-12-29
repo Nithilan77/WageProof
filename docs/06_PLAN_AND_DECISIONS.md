@@ -9,7 +9,7 @@ Both review each other's pull requests.
 | Week | Deliverable | Done when |
 |---|---|---|
 | 1 | Repo, Flutter project, Firebase project, requirements frozen, l10n scaffold, UI theme, pilot outreach started | App runs on a device in 3 languages with a placeholder home |
-| 2 | SQLite schema, models, engagement create/list, attendance logging (offline) | Create engagement, mark attendance, restart app, data persists |
+| 2 | SQLite schema, models, engagement create/list, attendance logging (offline), event hashing and chaining | Create engagement, mark attendance, restart app, data persists |
 | 3 | Event model, hash chain, claim status function, payment claims (single device, both roles simulated) | Unit tests pass; match and mismatch visible |
 | 4 | Wage rules: CSV seed (TN + 2 states, 3 categories), resolver, compliance screen | Rule tests pass; result shows source and date |
 | 5 | Firebase Auth (OTP), roles per engagement, QR/code join, sync, Firestore rules, checkpoints | Two real phones share an engagement; rules block cross-writes |
@@ -60,10 +60,15 @@ Code compiles, tests pass, runs on a real device, strings localised, pull reques
 | D17 | 2026-12-19 | The latest `payment_amend` decides a claim's current values; matched means same amount and dates within 1 day | Removes ambiguity in the claim-status table | Both |
 | D18 | 2026-12-19 | Monthly wages: expected = agreed wage x whole months elapsed; no daily pro-rating and no divisor unless one is notified | Keeps domestic work (mostly monthly) in scope; consistent with "never guess" (D9) | Both |
 | D19 | 2026-12-19 | `caseId = paymentId`, created if absent; the case doc holds only invite/metadata and case status derives from `case_status` events | Prevents duplicate cases from two phones without Cloud Functions (D5) | Both |
-
+| D20 | 2026-12-29 | Events are hashed and chained from Week 2; verify and claim status stay in Week 3 | No stored event is ever rewritten | Both |
+| D21 | 2026-12-29 | Until Week 5, author = `local-<uuid>`; that data is dropped by a DB version bump | No auth UID yet | Both |
+| D22 | 2026-12-29 | Attendance = `{date, present, minutes?}`; latest seq for a date wins; minutes are integers, required only for hourly | Undo without editing; no floats | Both |
+| D23 | 2026-12-29 | Codes: `construction`, `domestic_work`, `shops`; skill as in 04; state `TN`; zone empty for now | Events must match the Week 4 CSV | Both |
+| D24 | 2026-12-29 | `employer_phone` is optional, for identification and contact only | Joining uses code/QR | Both |
+| D25 | 2026-12-29 | Attendance in 2 taps from the engagement list, no confirm, with Undo | Meets the 3-tap rule | Both |
 Stack addition (not a decision row): `shared_preferences` for the language choice.
 
-Parked, not decided: Firestore `wageRules` vs CSV-only, Firebase Storage, L1 as post-MVP, `employer_phone` purpose, mediator read scope, 3-tap attendance entry point.
+Parked, not decided: Firestore `wageRules` vs CSV-only, Firebase Storage, L1 as post-MVP, mediator read scope.
 
 ## STATUS.md template (update weekly, re-upload)
 ```

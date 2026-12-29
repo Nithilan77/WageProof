@@ -13,7 +13,7 @@ MVP: English, Tamil, Hindi (Tamil Nadu workers plus migrant workers). Later: Tel
 - Translation workflow: draft translations (AI-assisted is fine), then review by a native speaker. Do not ship unreviewed Tamil/Hindi wage terms.
 
 ## UX rules
-- Daily attendance in 3 taps or fewer from app launch.
+- Daily attendance in 3 taps or fewer from app launch: engagement list → engagement → "Worked today" (2 taps), no confirm, with Undo (D25).
 - Big buttons (48 dp minimum), icon + text label, one main action per screen.
 - Status is never colour-only: use an icon and a word (matched, disputed, awaiting).
 - Plain words, no jargon ("You said you were paid 500. Your employer says 400.").
