@@ -7,8 +7,8 @@ Minimum wages are not one number. A rate depends on state (or central sphere), a
 | Field | Notes |
 |---|---|
 | id | unique |
-| state | e.g. Tamil Nadu (or CENTRAL) |
-| employment | job category, e.g. Construction, Domestic Work, Shops and Establishments |
+| state | code, e.g. TN (or CENTRAL) (D23) |
+| employment | code: construction, domestic_work, shops (D23) |
 | skill | unskilled, semi-skilled, skilled, highly-skilled |
 | zone | state-specific zone/area (metropolitan, non-metropolitan, rural, or a state zone name) or ALL |
 | wage_period | hour, day or month |

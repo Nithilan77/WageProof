@@ -43,6 +43,9 @@ Everything the user records is an immutable event. Current state is computed fro
 **One chain per author per engagement**, not one shared chain. Two people writing offline at the same time would fork a shared chain. Payment claims from both sides are compared by `paymentId` in the payload.
 
 **Payload rules:** amounts are integer paise (never doubles); dates are ISO strings; no floating point in hashed data.
+- Attendance payload: `{date, present, minutes?}`. `date` is the local date; the highest `seq` for a date wins; `minutes` is an integer, required only for hourly wages (D22).
+- Stored values are codes, never translated text: `job_category` = construction / domestic_work / shops; `skill` as in 04; `state` = TN; `zone` empty for now (D23).
+- Until Firebase Auth (Week 5), `author` = `local-<uuid>`; that data is dropped by a DB version bump (D21).
 
 ### Payment claims
 - The first party to record a payment creates a `paymentId` (UUID). The other party sees it in a "pending" list and responds with their own claim carrying the same `paymentId`.
