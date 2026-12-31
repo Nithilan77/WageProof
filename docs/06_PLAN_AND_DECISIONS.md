@@ -9,8 +9,8 @@ Both review each other's pull requests.
 | Week | Deliverable | Done when |
 |---|---|---|
 | 1 | Repo, Flutter project, Firebase project, requirements frozen, l10n scaffold, UI theme, pilot outreach started | App runs on a device in 3 languages with a placeholder home |
-| 2 | SQLite schema, models, engagement create/list, attendance logging (offline), event hashing and chaining | Create engagement, mark attendance, restart app, data persists |
-| 3 | Event model, hash chain, claim status function, payment claims (single device, both roles simulated) | Unit tests pass; match and mismatch visible |
+| 2 | SQLite schema, models, engagement create/list, attendance logging (offline), event hashing and chaining (D20) | Create engagement, mark attendance, restart app, data persists |
+| 3 | Chain verify, claim status function, payment claims (single device, both roles simulated) | Unit tests pass; match and mismatch visible |
 | 4 | Wage rules: CSV seed (TN + 2 states, 3 categories), resolver, compliance screen | Rule tests pass; result shows source and date |
 | 5 | Firebase Auth (OTP), roles per engagement, QR/code join, sync, Firestore rules, checkpoints | Two real phones share an engagement; rules block cross-writes |
 | 6 | Dispute flow, case notes, mediator invitation and read-only view | Mediator cannot edit payments (rules tested) |
@@ -66,6 +66,7 @@ Code compiles, tests pass, runs on a real device, strings localised, pull reques
 | D23 | 2026-12-29 | Codes: `construction`, `domestic_work`, `shops`; skill as in 04; state `TN`; zone empty for now | Events must match the Week 4 CSV | Both |
 | D24 | 2026-12-29 | `employer_phone` is optional, for identification and contact only | Joining uses code/QR | Both |
 | D25 | 2026-12-29 | Attendance in 2 taps from the engagement list, no confirm, with Undo | Meets the 3-tap rule | Both |
+| D26 | 2026-12-29 | `pay_frequency` codes: `daily`, `weekly`, `monthly` | Stored in events, so fixed before the form is built | Both |
 Stack addition (not a decision row): `shared_preferences` for the language choice.
 
 Parked, not decided: Firestore `wageRules` vs CSV-only, Firebase Storage, L1 as post-MVP, mediator read scope.
