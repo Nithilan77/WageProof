@@ -8,7 +8,7 @@ Priority: M = must (MVP), S = should, C = could.
 | FR-01 | Phone OTP login (Firebase Auth) | M |
 | FR-02 | Role per engagement (worker / employer / mediator) | M |
 | FR-03 | Language choice at first launch, changeable in settings | M |
-| FR-04 | Worker creates engagement: employer name, optional phone, state, zone/district, job category, skill level, agreed wage, wage period (hour/day/month), pay frequency, start date | M |
+| FR-04 | Worker creates engagement: employer name, optional phone (D24), state, zone/district, job category, job title (D27), agreed wage, wage period (hour/day/month), pay frequency, start date | M |
 | FR-05 | Employer joins via 6-digit code / QR and confirms the agreed terms | M |
 | FR-06 | Engagement status: draft, confirmed, ended | M |
 | FR-07 | One-tap daily attendance, optional hours | M |

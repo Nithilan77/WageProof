@@ -44,7 +44,7 @@ Everything the user records is an immutable event. Current state is computed fro
 
 **Payload rules:** amounts are integer paise (never doubles); dates are ISO strings; no floating point in hashed data.
 - Attendance payload: `{date, present, minutes?}`. `date` is the local date; the highest `seq` for a date wins; `minutes` is an integer, required only for hourly wages (D22).
-- Stored values are codes, never translated text: `job_category` = construction / domestic_work / shops; `skill` as in 04; `state` = TN; `zone` empty for now (D23).
+- Stored values are codes, never translated text: `job_category` = construction / domestic_work / shops; `job` = job-title code; `state` = TN; `zone` = A to D (D23, D27).
 - Until Firebase Auth (Week 5), `author` = `local-<uuid>`; that data is dropped by a DB version bump (D21).
 
 ### Payment claims
@@ -115,7 +115,7 @@ CREATE TABLE engagement (
   my_role TEXT NOT NULL,                 -- worker | employer | mediator
   employer_name TEXT, employer_phone TEXT, worker_name TEXT,
   state TEXT NOT NULL, zone TEXT,
-  job_category TEXT NOT NULL, skill TEXT NOT NULL,
+  job_category TEXT NOT NULL, job TEXT NOT NULL,
   agreed_wage_paise INTEGER NOT NULL,
   wage_period TEXT NOT NULL,             -- hour | day | month
   pay_frequency TEXT, start_date TEXT NOT NULL, end_date TEXT,

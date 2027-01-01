@@ -5,8 +5,9 @@ class Terms {
     required this.employerName,
     this.employerPhone,
     this.state = 'TN',
+    required this.zone,
     required this.jobCategory,
-    required this.skill,
+    required this.job,
     required this.agreedWagePaise,
     required this.wagePeriod,
     required this.payFrequency,
@@ -17,8 +18,9 @@ class Terms {
     employerName: m['employer_name'] as String,
     employerPhone: m['employer_phone'] as String?,
     state: m['state'] as String,
+    zone: m['zone'] as String,
     jobCategory: m['job_category'] as String,
-    skill: m['skill'] as String,
+    job: m['job'] as String,
     agreedWagePaise: m['agreed_wage_paise'] as int,
     wagePeriod: m['wage_period'] as String,
     payFrequency: m['pay_frequency'] as String,
@@ -28,8 +30,9 @@ class Terms {
   final String employerName;
   final String? employerPhone;
   final String state;
+  final String zone; // TN: A | B | C | D
   final String jobCategory; // construction | domestic_work | shops
-  final String skill; // unskilled | semi-skilled | skilled | highly-skilled
+  final String job; // job title code, e.g. mason, shop_assistant (D27)
   final int agreedWagePaise;
   final String wagePeriod; // hour | day | month
   final String payFrequency; // daily | weekly | monthly
@@ -39,8 +42,9 @@ class Terms {
     'employer_name': employerName,
     'employer_phone': ?employerPhone,
     'state': state,
+    'zone': zone,
     'job_category': jobCategory,
-    'skill': skill,
+    'job': job,
     'agreed_wage_paise': agreedWagePaise,
     'wage_period': wagePeriod,
     'pay_frequency': payFrequency,
