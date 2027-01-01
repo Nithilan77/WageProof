@@ -25,7 +25,7 @@ class AppDb {
             my_role TEXT NOT NULL,
             employer_name TEXT, employer_phone TEXT, worker_name TEXT,
             state TEXT NOT NULL, zone TEXT,
-            job_category TEXT NOT NULL, skill TEXT NOT NULL,
+            job_category TEXT NOT NULL, job TEXT NOT NULL,
             agreed_wage_paise INTEGER NOT NULL,
             wage_period TEXT NOT NULL,
             pay_frequency TEXT, start_date TEXT NOT NULL, end_date TEXT,
@@ -115,6 +115,55 @@ class AppDb {
       orderBy: 'start_date DESC, employer_name',
     );
     return rows.map(Engagement.fromRow).toList();
+  }
+
+  /// Logs a day as worked, or takes it back with present: false. Nothing is
+  /// edited: the latest event for a date wins (D22). [date] is the local date,
+  /// yyyy-MM-dd. Hourly wages must say how many [minutes].
+  Future<void> markAttendance(
+    String engagementId, {
+    required String me,
+    required String date,
+    required bool present,
+    int? minutes,
+  }) async {
+    if (minutes != null && (minutes < 1 || minutes > 24 * 60)) {
+      throw ArgumentError.value(minutes, 'minutes', 'must be 1 to 1440');
+    }
+    // single: throws if there is no such engagement.
+    final engagement = (await _db.query(
+      'engagement',
+      where: 'id = ?',
+      whereArgs: [engagementId],
+    )).single;
+    if (present && minutes == null && engagement['wage_period'] == 'hour') {
+      throw ArgumentError.notNull('minutes');
+    }
+    await appendEvent(
+      engagementId: engagementId,
+      author: me,
+      authorRole: 'worker',
+      type: 'attendance',
+      payload: {'date': date, 'present': present, 'minutes': ?minutes},
+    );
+  }
+
+  /// The dates currently marked as worked.
+  Future<Set<String>> daysWorked(String engagementId) async {
+    final rows = await _db.query(
+      'event',
+      where: 'engagement_id = ? AND type = ? AND author_role = ?',
+      whereArgs: [engagementId, 'attendance', 'worker'],
+      orderBy: 'seq',
+    );
+    final latest = <String, bool>{};
+    for (final payload in rows.map((r) => _fromRow(r).payload)) {
+      latest[payload['date'] as String] = payload['present'] as bool;
+    }
+    return {
+      for (final day in latest.entries)
+        if (day.value) day.key,
+    };
   }
 
   /// One engagement's events, grouped by author, in chain order.

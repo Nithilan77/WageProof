@@ -21,6 +21,8 @@ Minimum wages are not one number. A rate depends on state (or central sphere), a
 | source_url | official page or PDF |
 | verified_by, verified_on | two-person check |
 | notes | anything odd (age group, hazard class, etc.) |
+| job | job-title code where the state notifies by title, else ALL; `skill` is ALL in that case (D27) |
+| day_divisor | notified monthly-to-daily divisor, e.g. 26; empty if none |
 
 ## Resolution algorithm (rule_resolver.dart)
 Input: state, employment, skill, zone, wage_period, date.

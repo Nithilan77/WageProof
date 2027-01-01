@@ -10,8 +10,9 @@ const me = 'local-a';
 
 const terms = Terms(
   employerName: 'குமார்',
-  jobCategory: 'domestic_work',
-  skill: 'unskilled',
+  zone: 'A',
+  jobCategory: 'shops',
+  job: 'shop_assistant',
   agreedWagePaise: 50050,
   wagePeriod: 'day',
   payFrequency: 'weekly',

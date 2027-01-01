@@ -67,6 +67,8 @@ Code compiles, tests pass, runs on a real device, strings localised, pull reques
 | D24 | 2026-12-29 | `employer_phone` is optional, for identification and contact only | Joining uses code/QR | Both |
 | D25 | 2026-12-29 | Attendance in 2 taps from the engagement list, no confirm, with Undo | Meets the 3-tap rule | Both |
 Stack addition (not a decision row): `shared_preferences` for the language choice.
+| D26 | 2026-12-29 | `pay_frequency` codes: `daily`, `weekly`, `monthly` | Stored in events, so fixed before the form is built | Both |
+| D27 | 2026-12-31 | Terms store `job` (job-title code) and `zone` instead of `skill`; replaces the skill and zone parts of D23 | TN rates go by job title and zone; mapping titles to skill levels would be guessing (D9) | Both |
 
 Parked, not decided: Firestore `wageRules` vs CSV-only, Firebase Storage, L1 as post-MVP, mediator read scope.
 
