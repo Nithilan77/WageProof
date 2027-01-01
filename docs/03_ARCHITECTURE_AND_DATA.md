@@ -44,7 +44,7 @@ Everything the user records is an immutable event. Current state is computed fro
 
 **Payload rules:** amounts are integer paise (never doubles); dates are ISO strings; no floating point in hashed data.
 - Attendance payload: `{date, present, minutes?}`. `date` is the local date; the highest `seq` for a date wins; `minutes` is an integer, required only for hourly wages (D22).
-- Stored values are codes, never translated text: `job_category` = construction / domestic_work / shops; `job` = job-title code; `state` = TN; `zone` = A to D (D23, D27).
+- Stored values are codes, never translated text: `job_category` = construction / domestic_work / shops; `job` = job-title code; `state` = TN; `zone` = A to D (D23, D27). zone meaning depends on job_category
 - Until Firebase Auth (Week 5), `author` = `local-<uuid>`; that data is dropped by a DB version bump (D21).
 
 ### Payment claims
